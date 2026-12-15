@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.jpg binary
+*.wav binary
+*.mp3 binary
+/蚀日残誓·王城篇.html -text -diff

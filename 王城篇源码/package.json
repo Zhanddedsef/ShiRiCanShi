@@ -1,0 +1,22 @@
+{
+  "name": "vow-of-the-eclipse",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node checks.mjs && node audio-check.mjs && node build.mjs && node build.mjs --test && node motion-check.mjs && node test.mjs",
+    "build": "node build.mjs",
+    "score": "node music.mjs && node music.mjs --king && node music.mjs --legion"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

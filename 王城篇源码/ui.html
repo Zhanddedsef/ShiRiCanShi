@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>蚀日残誓 · VOW OF THE ECLIPSE</title><style>
+*{box-sizing:border-box;user-select:none}
+:root{font-size:clamp(11px,1.17vw,23px);--gold:#dfbf82;--ivory:#f3e7cc;--line:#b79a65}
+body{margin:0;background:#090d13;color:var(--ivory);overflow:hidden;font-family:Georgia,SimSun,serif;text-shadow:0 2px 5px #000,0 0 12px #000}
+[hidden]{display:none!important}canvas,#v,#hit,.screen,#hud{position:absolute;inset:0;width:100%;height:100%}
+ #quest,#v,#hit,#hud{pointer-events:none}
+#v{background:radial-gradient(ellipse at 50% 43%,transparent 40%,#03061038 74%,#010208aa 106%),linear-gradient(#0004, transparent 14%, transparent 79%,#0006)}
+#hit{box-shadow:inset 0 0 14vw #a20c00;opacity:0}
+button{cursor:pointer;background:none;color:inherit;font:inherit;border:none;letter-spacing:.24em;text-shadow:inherit;padding:.72em 1em;transition:.2s}
+button:focus-visible,button:hover{color:#fff6d7;text-shadow:0 0 11px #ffbe5e;outline:none;background-color:#c6903924}
+#title{background:linear-gradient(90deg,#05080ff5,#060910b0 22%,#06080e3d 44%,transparent 67%)}
+#cover{position:absolute;left:5.8%;top:48%;transform:translateY(-50%);text-align:center;width:33vw}
+.crest{width:6.7rem;color:#e4bd7c;filter:drop-shadow(0 0 8px #efb45665)}
+h1{font:normal 6.6vw KaiTi,SimSun,serif;letter-spacing:.11em;margin:.08em 0 .08em;padding-left:.11em;color:#ffedcd;text-shadow:0 2px 6px #160c04,0 0 22px #e1a75b38}
+.en{font:normal .79rem Georgia;letter-spacing:.44em;color:var(--gold);text-transform:uppercase}
+.orn{height:1px;background:linear-gradient(90deg,transparent,#e5c089,transparent);position:relative;margin:1.62rem auto}
+.orn:after,.primary:before,.primary:after,.bar:before,.bar:after{content:'';position:absolute;top:50%;left:50%;width:.43rem;height:.43rem;border:1px solid var(--gold);background:#493522;transform:translate(-50%,-50%) rotate(45deg)}
+.primary{position:relative;width:19rem;max-width:95%;letter-spacing:.48em;padding-left:1.48em;font-size:1.22rem;color:#ffe7b3;border-image:linear-gradient(90deg,transparent,#dbb781,transparent) 1;border-width:1px 0;border-style:solid;background:linear-gradient(90deg,transparent,#ad752c47,transparent)}
+.primary:before,.bar:before{left:0}.primary:after,.bar:after{left:100%}
+.secondary{font-size:.94rem;display:block;margin:.77rem auto 0;color:#d3c5ab}
+#cover .primary{margin-top:2.3rem}
+#foot{position:absolute;bottom:4%;left:4%;color:#b7b0a1;font-size:.77rem;letter-spacing:.22em}
+#tools{position:absolute;right:2.3%;top:3.1%;display:flex;gap:.5rem;font-size:.83rem;align-items:center}
+#tools button{letter-spacing:.1em;padding:.55em .75em;color:#ece3d1;border-bottom:1px solid #c1ae894d}
+#player{position:absolute;top:6.7%;left:8.4%;width:24vw}
+#seal{width:5.05rem;height:5.05rem;position:absolute;right:calc(100% - .38rem);top:-1.32rem;z-index:2;background:radial-gradient(#230e09 10%,#12131b 60%,transparent 62%);filter:drop-shadow(1px 3px 6px #000)}
+.bar{height:.96rem;background:#140e0eee;border:2px solid #342a23;outline:1px solid #b19b6a;box-shadow:0 2px 7px #000b;position:relative}
+.bar i,.bar b{position:absolute;top:0;left:0;height:100%;width:100%;transform-origin:left}
+.bar i{background:linear-gradient(#9d3931,#78201b 35%,#b73928 85%,#d76542)}
+.bar b{background:#d1a454;transition:transform .52s .12s}
+#endurance{width:81%;margin-top:.64rem;height:.73rem}
+#endurance i{background:linear-gradient(#489477,#24573e 43%,#589e64)}
+#stats{letter-spacing:.13em;font-size:.83rem;padding:.66rem;color:#ede3cb}
+#boss{position:absolute;width:61%;bottom:6%;left:19.5%;text-align:center}
+#boss .bar{height:1.03rem}
+#bossName{font-size:1.41rem;letter-spacing:.27em;margin-bottom:.9rem;font-weight:bold}
+#poise{margin:.62rem auto 0;height:.55rem!important;width:78%}
+#poise i{background:linear-gradient(#b38b4f,#f5d590)}
+#bossNum{position:absolute;right:0;top:.75rem;letter-spacing:.08em;font-size:.88rem}
+#flask{position:absolute;bottom:5.2%;left:3.6%;display:flex;align-items:center;gap:.9rem;font-size:.9rem}
+#flask svg{height:4.4rem;filter:drop-shadow(0 0 7px #e36b1ba1)}
+#qty{font-size:1.5rem;color:#ffdf94}
+#prompt,#note,#area{position:absolute;width:100%;text-align:center;letter-spacing:.3em;top:67%;font-size:1.14rem;color:#ffe5a9}
+#prompt span{background:linear-gradient(90deg,transparent,#090b10ea 20%,#090b10ea 80%,transparent);padding:.7em 4em}
+#shelter{position:absolute;top:17%;width:100%;padding:.65em;text-align:center;letter-spacing:.1em;font-size:1.15rem;background:linear-gradient(90deg,transparent 17%,#060c12cd 41% 59%,transparent 83%);text-shadow:0 2px 6px black}
+#note{top:14%;font-size:1.42rem;font-weight:bold}
+#area{top:10%;font-size:2.1rem;transition:opacity .5s}
+#area .orn{width:22vw;margin-top:.6rem}
+#hint{position:absolute;bottom:6%;right:3%;font-size:.77rem;color:#ded5bf;line-height:1.95;letter-spacing:.14em;text-align:right}
+.modal{background:#050810aa;display:grid;place-items:center;backdrop-filter:blur(5px);text-align:center}
+.panel{width:min(44rem,95vw);background:linear-gradient(90deg,transparent,#0d0e14d9 15%,#0d0e14d9 85%,transparent);padding:1.3rem 3.6rem}
+h2{font-weight:400;font-size:2.35rem;margin:.3em 0;letter-spacing:.32em}
+#guide{display:grid;grid-template-columns:auto 1fr;gap:1.7vh 1.8rem;text-align:left;line-height:1.45;font-size:.96rem;margin:1.4rem auto}
+@media(max-height:590px){.panel{max-height:96vh;overflow:auto}.panel .orn{margin:.55rem auto}#guide{margin:.48rem auto;gap:.75vh 1rem}}
+#guide strong{font-weight:400;text-align:right;color:var(--gold);white-space:nowrap}
+#guide div{color:#e1d8c8}
+#result h2{font-size:4.2rem;letter-spacing:.42em;padding-left:.42em}
+#result{background:linear-gradient(transparent,#030407cd 38%,#030407ee 57%,#03040788);backdrop-filter:none}
+#summary{margin:2.3rem auto;letter-spacing:.23em}
+@media(max-aspect-ratio: 4/3){#cover{width:43vw}h1{font-size:8vw}#hint{display:none}}
+#letter{position:absolute;inset:0;border-block:9vh solid #030405;pointer-events:none}
+#skip{position:absolute;bottom:1.8vh;right:4%;font-size:.94rem}
+#subtitle{position:absolute;bottom:5%;width:100%;text-align:center;font-size:1.25rem;letter-spacing:.24em}
+#quest{position:absolute;left:4%;bottom:7%;font-size:1.16rem;letter-spacing:.174em;padding:1.1rem;border-left:2px solid #cca465;background:linear-gradient(90deg,#050909ba,transparent);line-height:1.92}
+#quest small{display:block;font-size:.78rem;color:#f4ca89;letter-spacing:.16em}
+#shade{position:absolute;inset:0;background:black;pointer-events:none;opacity:0}
+#caption{position:absolute;left:0;width:100%;top:41%;text-align:center;letter-spacing:.52em;font-size:3.7rem;color:#ffdfa3;pointer-events:none}
+#caption small{display:block;font-size:1rem;letter-spacing:.21em;color:#ffefcf;margin-top:1.2em}
+#tools{z-index:9}
+#hud.exploring>:not(#player):not(#note){display:none}
+#detail{font-size:.8rem}#tools{gap:.13rem}
+</style><body>
+<canvas id="view"></canvas><div id="v"></div><div id="hit"></div>
+<svg style="position:absolute;width:0;height:0"><symbol id="mark" viewBox="0 0 100 108" fill="none" stroke="currentColor"><circle cx="50" cy="53" r="37"/><circle cx="50" cy="53" r="34" stroke-width=".5"/><path d="M50 0L54 30 50 102 46 30Z M22 42Q50 52 78 42 M16 34L50 81 84 34 M29 20L50 97 71 20 M12 60L50 92 88 60"/><path d="M73 28A29 29 0 1 0 80 66A32 32 0 1 1 73 28" fill="currentColor"/><path d="M50 16L56 29 50 48 44 29Z" fill="currentColor"/></symbol></svg>
+<div id="title" class="screen"><div id="cover">
+<svg class="crest" viewBox="0 0 100 108"><use href="#mark"/></svg>
+<h1>蚀日残誓</h1><div class="en">Vow of the Eclipse</div>
+<div class="orn"></div>
+<button class="primary" id="start">从篝火启程</button>
+<button class="secondary" id="resumeTower" hidden>续行 · 塔顶篝火</button>
+<button class="secondary" id="help">战斗指引</button>
+</div><div id="foot">灰 烬 王 城　 /　 亡 誓 战 场</div></div>
+<div id="hud" hidden>
+<div id="player"><svg id="seal" class="crest" viewBox="0 0 100 108"><use href="#mark"/></svg><div class="bar"><b id="lastHp"></b><i id="hp"></i></div><div id="endurance" class="bar"><i id="sp"></i></div><div id="stats"></div></div>
+<div id="boss"><div id="bossName">灰烬王 · 瑟洛斯</div><div id="bossNum"></div><div class="bar"><b id="lastBoss"></b><i id="bhp"></i></div><div class="bar" id="poise"><i id="bp"></i></div></div>
+<div id="flask"><svg viewBox="0 0 52 68"><path fill="#281913" stroke="#ebbd70" stroke-width="2" d="M18 9h16v16C62 40 46 64 26 64S-10 40 18 25Z"/><path fill="#ec9025" d="M10 38Q16 32 26 38T43 38Q50 57 26 60Q4 56 10 38"/><path fill="#ce9856" d="M15 3H37V13H15ZM14 18H38V22H14Z"/><path stroke="#ffeda8" fill="none" d="M26 26L35 44 26 63 17 44Z M26 19V62"/></svg><div><span id="qty"></span><br>R　余火露滴</div></div>
+<div id="shelter" hidden></div><div id="prompt"><span>F　处 决</span></div><div id="note"></div><div id="area">沉 灰 圣 堂<div class="orn"></div></div>
+<div id="hint">鼠标　转身　/　C　对准<br>左键　挥剑<br>右键　格挡 / 弹反<br>空格　翻滚</div></div>
+<div id="quest" hidden></div><div id="shade"></div><div id="caption" hidden></div>
+<div id="letter" hidden><div id="subtitle"></div></div><button id="skip" hidden>空格　跳过 ›</button>
+<div id="tools"><button id="detail">画质 · 高</button><button id="mute">♪　声音 开</button><button id="full">全屏</button><button id="pause" hidden>Esc　暂停</button></div>
+<div class="modal screen" id="menu" hidden><div class="panel"><div class="en">Vow of the Eclipse</div><h2 id="menuName">战斗指引</h2><div class="orn"></div>
+<div id="guide">
+<strong>W A S D</strong><div>W/S 进退，A/D 横移，Shift 奔跑。直接移动鼠标或按 ← → 转身。按住 Ctrl 自由环顾，松开回正。战斗按 C 对准敌人。</div>
+<strong>左键 / J</strong><div>大剑斩击，E 重斩。探索时也可挥剑、举盾和翻滚。塔顶可用鼠标上下俯仰。</div>
+<strong>右键 / K</strong><div>按住举盾。命中前一瞬按下可弹反，回满精力并大幅削减金色僵直条。留意王剑和胸口的金光。</div>
+<strong>空格</strong><div>按移动方向翻滚，无方向时后撤。用翻滚穿过第二阶段的火环。</div>
+<strong>F</strong><div>破势后靠近按 F 处决。胜利后乘升降台登塔。塔顶按 F 对准篝火，走近触碰即可前往战场。</div>
+<strong>R</strong><div>可边走边饮用余火露滴，恢复生命。每次挑战可用 4 次。</div>
+<strong>龙焰</strong><div>亡魂举盾后，立刻移动到盾墙后方的蓝光中，留在里面直到火焰熄灭。举盾或翻滚无法免伤。</div>
+<strong>精力</strong><div>挥剑、翻滚、举盾和受击格挡消耗绿条。放盾后静止快速恢复，走动缓慢恢复。</div>
+</div><button class="primary" id="resume">返回</button><button class="secondary" id="exit">返回主菜单</button></div></div>
+<div id="result" class="screen modal" hidden><div><div id="resEn" class="en"></div><h2 id="resName"></h2><div id="summary"></div><button id="again" class="primary">再次挑战</button><button class="secondary" id="back">返回主菜单</button></div></div>
+<audio id="kingTheme" loop preload="auto" src="data:audio/mpeg;base64,CROWN_TRACK"></audio>
+<audio id="legionTheme" loop preload="auto" src="data:audio/mpeg;base64,LEGION_TRACK"></audio>
+<audio id="score" loop preload="auto" src="data:audio/mpeg;base64,MUSIC"></audio>
+<script>/*GAME*/</script></body></html>

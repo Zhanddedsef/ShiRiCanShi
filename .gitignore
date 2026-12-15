@@ -1,0 +1,9 @@
+node_modules/
+王城篇源码/test.html
+王城篇源码/实机截图/
+王城篇源码/音效试听.wav
+王城篇源码/*.jpg
+*.log
+*.zip
+.DS_Store
+Thumbs.db
